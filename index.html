@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081524"><title>Treasure Hunt | English Expedition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header class="topbar"><div class="brand"><span class="brand-icon">✦</span><div><strong>THE LOST LEXICON</strong><small>AN ENGLISH TREASURE EXPEDITION</small></div></div><div class="top-actions"><span class="pill" id="progressPill">🗝 0 / 5 KEYS</span><button class="icon-btn" id="soundBtn" title="Toggle sound" aria-label="Toggle sound">🔊</button><button class="icon-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button></div></header>
+<main class="game-shell">
+<section class="map-panel"><div class="map-atmosphere"></div><div class="map-head"><span class="eyebrow">✧ CHAPTER I · THE FORGOTTEN ISLAND</span><h1>THE TREASURE<br><em>AWAITS.</em></h1><p>Five trials. Three paths. One legendary chest.</p></div>
+<div class="map-area" id="mapArea"><svg class="routes" viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true"><path class="route route-one" d="M92 350 C155 320 160 240 235 255 S340 320 385 215 S495 130 535 210 S640 270 715 100"/><path class="route route-two" d="M92 350 C175 395 210 360 235 255 S340 175 385 215 S465 320 535 210 S660 155 715 100"/><path class="route route-three" d="M92 350 C145 265 195 190 235 255 S310 280 385 215 S480 100 535 210 S655 200 715 100"/></svg>
+<div class="land land1"></div><div class="land land2"></div><div class="land land3"></div><div class="compass">N<span>✦</span>S</div>
+<div class="location start" style="--x:11.5%;--y:77.8%"><span>⚓</span><small>START</small></div>
+<button class="location waypoint" data-step="0" style="--x:29.4%;--y:56.7%"><span>🌴</span><small>WHISPERING GROVE</small></button>
+<button class="location waypoint" data-step="1" style="--x:48.1%;--y:47.8%"><span>🗿</span><small>ANCIENT RUINS</small></button>
+<button class="location waypoint" data-step="2" style="--x:66.9%;--y:46.7%"><span>🌋</span><small>EMBER RIDGE</small></button>
+<button class="location waypoint" data-step="3" style="--x:77%;--y:28%"><span>💎</span><small>CRYSTAL COVE</small></button>
+<button class="location waypoint treasure" data-step="4" style="--x:89.4%;--y:22.2%"><span>🏆</span><small>LOST TREASURE</small></button>
+<div id="player" class="player" style="left:11.5%;top:77.8%"><span>🧭</span></div></div>
+<div class="map-bottom"><span>◈ EXPEDITION MAP</span><span id="mapStatus">CHOOSE YOUR PATH TO BEGIN</span></div></section>
+<aside class="control-panel"><div class="panel-top"><span class="eyebrow">CAPTAIN'S LOG</span><span class="round-tag" id="roundTag">READY TO SAIL</span></div><div class="panel-body">
+<div id="introScreen" class="screen"><div class="intro-emblem">🧭</div><h2>YOUR ADVENTURE<br>BEGINS HERE.</h2><p>Choose your route and conquer five English challenges to unlock the legendary treasure.</p><div class="route-picker" id="routePicker"><button class="route-option selected" data-route="0"><span>🌿</span><span><strong>JUNGLE TRAIL</strong><small>Vocabulary · Grammar · Riddles</small></span><span class="check">✓</span></button><button class="route-option" data-route="1"><span>🔥</span><span><strong>VOLCANIC PASS</strong><small>Trickier English challenges</small></span><span class="check">✓</span></button><button class="route-option" data-route="2"><span>🌊</span><span><strong>OCEAN QUEST</strong><small>Idioms · Literature · Wordplay</small></span><span class="check">✓</span></button></div><button class="primary-btn" id="startBtn">BEGIN EXPEDITION <span>➜</span></button></div>
+<div id="questionScreen" class="screen hidden"><div class="challenge-meta"><span id="challengeType">VOCABULARY TRIAL</span><span id="questionCount">01 / 05</span></div><div class="challenge-art" id="challengeArt">🌴</div><h2 id="questionTitle">Question</h2><p id="questionPrompt">Choose the correct answer.</p><div id="options" class="options"></div><div class="feedback hidden" id="feedback"></div><div class="action-row"><button class="secondary-btn" id="hintBtn">✧ HINT</button><button class="primary-btn" id="checkBtn" disabled>CHECK ANSWER <span>✓</span></button></div><button class="move-btn hidden" id="moveBtn">MOVE TO NEXT LOCATION ➜</button></div>
+<div id="endScreen" class="screen hidden"><div class="intro-emblem treasure-emblem">🏆</div><span class="eyebrow">EXPEDITION COMPLETE</span><h2>THE TREASURE<br>IS YOURS!</h2><p>You conquered the island's five English trials. The Lost Lexicon is yours to keep!</p><div class="score-summary"><div><strong id="finalScore">500</strong><small>TOTAL POINTS</small></div><div><strong id="finalCorrect">5/5</strong><small>CORRECT FIRST TRY</small></div></div><button class="primary-btn" id="playAgainBtn">PLAY ANOTHER ADVENTURE ↻</button></div>
+</div><div class="panel-footer"><div class="score-label">EXPEDITION SCORE <strong id="score">0000</strong></div><div class="key-track" id="keyTrack"><span>◇</span><span>◇</span><span>◇</span><span>◇</span><span>◇</span></div></div></aside></main>
+<footer class="site-footer"><span>✦ THE LOST LEXICON · TEACHER-CONTROLLED EDITION</span><span>CLICK TO CHOOSE · REVEAL · ADVANCE</span></footer></div>
+<div class="modal-backdrop hidden" id="modal" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-symbol" id="modalSymbol">✨</div><span class="eyebrow" id="modalEyebrow">DISCOVERY</span><h2 id="modalTitle">Amazing!</h2><p id="modalText">You found a key.</p><button class="primary-btn" id="modalClose">CONTINUE ➜</button></div></div><canvas id="confetti"></canvas><script src="script.js"></script>
+</body></html>
